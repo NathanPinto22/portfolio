@@ -35,7 +35,7 @@ export default function Contact() {
 
       </div>
 
-      {/* 👇 IMAGE OVERLAY */}
+      {/* IMAGE OVERLAY */}
       <div className="contact-bg"></div>
     </section>
   );
