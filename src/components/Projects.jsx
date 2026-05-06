@@ -1,90 +1,40 @@
-import Project from './Project.jsx'
-
-const projects = [
-  {
-    title: 'Anonymous Message Board.',
-    img: 'https://raw.githubusercontent.com/yagoestevez/fcc-portfolio/master/src/Components/Projects/Images/AnonMsgBoard.jpg',
-    tech: 'js css react node',
-    link: 'https://yagoestevez-anon-msg-board.glitch.me/',
-    repo: 'https://github.com/yagoestevez/anonymous-message-board',
-    content: (
-      <>
-        <small>
-          Built using Node, Express, MongoDB, CSS + Bulma, React.js and React Router.
-        </small>
-        <p>
-          This is a full-stack website that lets users read and post anonymous messages and replies.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: 'Stock Price Checker.',
-    img: 'https://raw.githubusercontent.com/yagoestevez/fcc-portfolio/master/src/Components/Projects/Images/StockPriceChecker.jpg',
-    tech: 'js node css',
-    link: 'https://yagoestevez-stock-price-checker.glitch.me/',
-    repo: 'https://github.com/yagoestevez/fcc-stock-price-checker',
-    content: (
-      <>
-        <small>
-          Built using Node, Express, MongoDB, JS + jQuery + Axios, CSS + Bootstrap and Pug.
-        </small>
-        <p>
-          A full-stack website to check the current value of any requested stock in the market.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: 'Personal Library.',
-    img: 'https://raw.githubusercontent.com/yagoestevez/fcc-portfolio/master/src/Components/Projects/Images/PersonalLibrary.jpg',
-    tech: 'js node css',
-    link: 'https://yagoestevez-personal-library.glitch.me/',
-    repo: 'https://github.com/yagoestevez/fcc-personal-library',
-    content: (
-      <>
-        <small>
-          Built using Node, Express, MongoDB, JS + jQuery, CSS + Bootstrap and Pug.
-        </small>
-        <p>
-          A full-stack website to store book titles and comments into a remote database.
-        </p>
-      </>
-    ),
-  },
-  // 👉 add the rest exactly the same way
-]
+import tesseractIcon from "/src/assets/tesseract.jpg";
+import cubeoxIcon from "/src/assets/tesseract.jpg";
 
 export default function Projects() {
   return (
-    <section id="projects">
-      <div className="projects-container">
-        <div className="heading">
-          <h3 className="title">My Works</h3>
-          <p className="separator" />
-          <p className="subtitle">
-            Here's a list of <u>most</u> of the projects I've been working on lately.
+    <section className="projects bitcount-grid-double-titlefont" id="projects">
+      <p style={{"font-weight": "light", "font-size": "2.5rem"}}>Recent Projects</p>
+
+      {/* TESSERACT */}
+      <div className="project-row">
+        <img src={tesseractIcon} className="project-icon large" />
+
+        <div className="project-card featured">
+          <h3>TESSERACT</h3>
+          <p>
+            Tesseract is a mind-bending game of observation and logic—spot
+            patterns, think ahead, and make the right call every time.
+          </p>
+          <p className="tech">
+            Tech stack: React-Native(CLI), Node.js, Supabase(Postgres)
           </p>
         </div>
+      </div>
 
-        {/* 💥 Impact origin */}
-        <div className="projects-wrapper">
-          {projects.map((project, index) => (
-            <Project
-              key={project.title}
-              title={project.title}
-              img={project.img}
-              tech={project.tech}
-              link={project.link}
-              repo={project.repo}
-              shardIndex={index}
-              total={projects.length}
-            >
-              {project.content}
-            </Project>
-          ))}
+      {/* CUBEOX */}
+      <div className="project-row reverse">
+        <div className="project-card">
+          <h3>CubeOX</h3>
+          <p>
+            A twist on tic-tac-toe in 3D—play across a rotating cube where every
+            move changes the game.
+          </p>
+          <p className="tech">Tech stack: React, Threejs</p>
         </div>
+
+        <img src={cubeoxIcon} className="project-icon" />
       </div>
     </section>
-  )
+  );
 }
